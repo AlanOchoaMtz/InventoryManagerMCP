@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: trupper
+  datasource:
+    url: jdbc:h2:file:./data/trupper;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  ai:
+    model:
+      chat: ${AI_PROVIDER:anthropic}   # anthropic | openai
+    openai:
+      api-key: ${OPENAI_API_KEY:missing-key}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:MISSING-ANTHROPIC_API_KEY-set-it-in-the-root-.env-file}
+      chat:
+        options:
+          model: ${ANTHROPIC_MODEL:claude-sonnet-5-5}
+          max-tokens: 1024
+    mcp:
+      server:
+        name: trupper
+        version: 0.0.1
+        type: SYNC
+        instructions: >
+          Tools to manage clients, products and orders. Search before creating to avoid duplicates;
+          createOrder needs an existing clientId and existing product ids.
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,9 @@
+target
+data
+frontend
+backend
+.git
+.idea
+.vscode
+.env
+*.md

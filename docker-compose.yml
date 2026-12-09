@@ -1,0 +1,38 @@
+# All configuration comes from the single root .env file (see .env.example).
+services:
+  java:
+    build: .
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env (start.ps1 asks for it)}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      AI_PROVIDER: ${AI_PROVIDER:-anthropic}
+    volumes:
+      - trupper-data:/app/data
+    ports:
+      - "${JAVA_PORT:-8080}:8080"
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env (start.ps1 asks for it)}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      MCP_URL: http://java:8080/sse
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-5173}
+    depends_on:
+      - java
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  # The browser never receives the API key: React only talks to /api (nginx -> backend).
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    restart: unless-stopped
+
+volumes:
+  trupper-data:
