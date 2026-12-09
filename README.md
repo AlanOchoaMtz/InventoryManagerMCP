@@ -21,12 +21,28 @@ Manage clients, products and orders through a chat. Three services work together
 - Internet access on the first run (downloads images and dependencies).
 
 ## Quick start
+**1. Get the project**
 ```powershell
 git clone https://github.com/AlanOchoaMtz/InventoryManagerMCP.git
 cd InventoryManagerMCP
+```
+
+**2. Add your API key to the `.env` file (before running)**
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+In `.env`, paste your key after the equals sign, with no quotes or spaces, then save:
+```
+ANTHROPIC_API_KEY=sk-ant-your-key-here
+```
+`.env` is git-ignored, so the key is never uploaded. If you skip this step, `start.ps1` will ask for the key instead.
+
+**3. Run**
+```powershell
 .\start.ps1
 ```
-1. The script creates `.env` from `.env.example` and **asks for your API key on every start** (press Enter to keep the saved one).
+1. The script creates `.env` if it is missing and **asks for your API key on every start** (press Enter to keep the one saved in `.env`).
 2. It builds and starts the three containers, then waits until they are ready.
 3. Open **http://localhost:5173** and chat, for example: "list products" or "create an order with 3 Martillo for client 1".
 
@@ -92,12 +108,28 @@ cd frontend && npm install && npm run dev                                    # :
 - Conexión a internet la primera vez (descarga imágenes y dependencias).
 
 ## Inicio rápido
+**1. Obtén el proyecto**
 ```powershell
 git clone https://github.com/AlanOchoaMtz/InventoryManagerMCP.git
 cd InventoryManagerMCP
+```
+
+**2. Agrega tu API key en el archivo `.env` (antes de ejecutar)**
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+En `.env`, pega tu clave después del signo igual, sin comillas ni espacios, y guarda:
+```
+ANTHROPIC_API_KEY=sk-ant-tu-clave-aqui
+```
+`.env` está ignorado por git, así que la clave nunca se sube. Si omites este paso, `start.ps1` te pedirá la clave.
+
+**3. Ejecuta**
+```powershell
 .\start.ps1
 ```
-1. El script crea `.env` a partir de `.env.example` y **pide la API key en cada arranque** (Enter conserva la guardada).
+1. El script crea `.env` si no existe y **pide la API key en cada arranque** (Enter conserva la que está guardada en `.env`).
 2. Construye y levanta los tres contenedores, y espera a que estén listos.
 3. Abre **http://localhost:5173** y escribe en el chat, por ejemplo: "lista los productos" o "crea una orden con 3 Martillo para el cliente 1".
 
